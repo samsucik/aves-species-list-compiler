@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Aves checklist compiler",
+  "version": "1.0",
+  "description": "Compiles a checklist of species and breeding codes from search results in the Aves DB (aves.vtaky.sk).",
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": ["http://aves.vtaky.sk/sk/zoology*"],
+  "content_scripts": [
+    {
+      "exclude_globs": [],
+      "include_globs": ["http://aves.vtaky.sk/sk/zoology*hladaj=1"],
+      "matches": ["http://aves.vtaky.sk/sk/zoology*"],
+      "js": ["main.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
